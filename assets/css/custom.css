@@ -1,0 +1,251 @@
+/* TUFTMASTER CARPETS PTY. LTD. – small additions to Tailwind */
+
+html { scroll-padding-top: 5.5rem; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #1C232B;
+  color: #F6F4F0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+#main:focus { outline: none; }
+section[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+/* Visible focus states */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #8A6F4D;
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+.bg-primary a:focus-visible,
+.bg-ink a:focus-visible,
+.bg-ink button:focus-visible {
+  outline-color: #D9C3A5;
+}
+
+/* Decorative woven texture for the intro band (CSS only) */
+.weave::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image:
+    repeating-linear-gradient(90deg, #F6F4F0 0 1px, transparent 1px 9px),
+    repeating-linear-gradient(0deg, #F6F4F0 0 1px, transparent 1px 9px);
+}
+.weave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(28, 35, 43, 0.55) 0%, rgba(47, 62, 78, 0) 55%, rgba(138, 111, 77, 0.22) 100%);
+}
+
+/* Nav */
+.nav-link {
+  position: relative;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: #8A6F4D;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after { transform: scaleX(1); }
+
+/* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary { background: #2F3E4E; color: #F6F4F0; border: 2px solid #2F3E4E; }
+.btn-primary:hover { background: #1C232B; border-color: #1C232B; }
+.btn-secondary { background: transparent; color: #2F3E4E; border: 2px solid rgba(47, 62, 78, 0.35); }
+.btn-secondary:hover { border-color: #2F3E4E; background: rgba(47, 62, 78, 0.05); }
+
+.ext-link {
+  font-weight: 600;
+  color: #2F3E4E;
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 111, 77, 0.6);
+  text-underline-offset: 4px;
+}
+.ext-link:hover { text-decoration-color: #6B5539; }
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B5539;
+}
+
+/* Company details list */
+.detail-row {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
+}
+.detail-row dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #6B5539;
+}
+.detail-row dd {
+  color: #1C232B;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .detail-row {
+    grid-template-columns: 11rem 1fr;
+    gap: 1.25rem;
+    padding: 1.1rem 1.5rem;
+  }
+}
+
+/* Timeline */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 2px solid rgba(138, 111, 77, 0.45);
+}
+.timeline li {
+  position: relative;
+  padding: 0 0 2rem 1.75rem;
+}
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 0.4rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #F6F4F0;
+  border: 2px solid #8A6F4D;
+}
+.timeline-date {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #2F3E4E;
+}
+.timeline-text {
+  margin-top: 0.25rem;
+  line-height: 1.65;
+  color: rgba(28, 35, 43, 0.9);
+}
+
+/* Footer buttons */
+.footer-btn {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #F6F4F0;
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 195, 165, 0.6);
+  text-underline-offset: 4px;
+  padding: 0.25rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.footer-btn:hover { text-decoration-color: #D9C3A5; }
+
+/* Legal modals */
+.legal-modal {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #FFFFFF;
+  color: #1C232B;
+  box-shadow: 0 25px 60px rgba(28, 35, 43, 0.35);
+}
+.legal-modal::backdrop { background: rgba(28, 35, 43, 0.6); }
+.legal-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 2rem);
+}
+.legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(47, 62, 78, 0.12);
+}
+.legal-body {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 1.75rem;
+  line-height: 1.65;
+}
+.legal-body h3 {
+  margin-top: 1.4rem;
+  font-family: "Source Serif 4", Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2F3E4E;
+}
+.legal-body p { margin-top: 0.5rem; }
+.legal-body ul { margin-top: 0.5rem; padding-left: 1.25rem; list-style: disc; }
+.legal-body li { margin-top: 0.25rem; }
+.modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  color: #2F3E4E;
+  background: rgba(47, 62, 78, 0.06);
+  border: 0;
+  cursor: pointer;
+}
+.modal-close:hover { background: rgba(47, 62, 78, 0.12); }
+
+body.modal-open { overflow: hidden; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
